@@ -3,8 +3,8 @@
 Calibrated for an engineer who already builds Docker/Flask/REST/webhook/debounce systems (`rmdonesa.com/automation`). Zero beginner filler — every block ships a tested workflow to Git.
 
 ## Days 1–2: Lab Live + n8n-MCP + Workshop 1 (Receipt OCR & HITL)
-- [ ] Deploy `infra/docker-compose.yml` on Unraid (`10.0.100.5`) + Cloudflare Tunnel (`n8n-lab.rmdonesa.com`, `db-demo.rmdonesa.com`)
-- [ ] Lock n8n UI behind Cloudflare Access (Bypass `/webhook/*`)
+- [x] Deploy `infra/deploy-unraid.sh core` on Unraid (`10.0.100.5`, `/mnt/cache_drive/appdata/ai-lab/`)
+- [ ] Add Cloudflare Tunnel routes (`n8n-lab.rmdonesa.com` -> `10.0.100.5:15678`, `db-demo.rmdonesa.com` -> `10.0.100.5:18080`) + Access OTP (Bypass `/webhook/*`)
 - [ ] Wire `n8n-mcp` into Claude Code & Antigravity
 - [ ] Build `workflows/01-receipt-ocr-approval` in n8n (SHA-256 dedupe, Vision/LLM JSON schema, threshold rules, NocoDB write, Telegram Approve/Reject HITL)
 - [ ] Pass all 3 fixtures via `./workflows/01-receipt-ocr-approval/tests/fire-webhook.sh` and export credential-free JSON

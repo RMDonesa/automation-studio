@@ -9,7 +9,7 @@ Read this file first before searching the repo. After adding or moving files, ru
 | Session handoff | `HANDOFF.md` | Latest Claude Code <-> Antigravity checkpoint |
 | 14-day plan | `docs/SPRINT_14_DAYS.md` | Accelerated build checklist & exit criteria |
 | Unraid lab guide | `docs/UNRAID_LAB.md` | Docker Compose deploy, Cloudflare Tunnel, MCP wiring |
-| Lab compose | `infra/docker-compose.yml` | Postgres+pgvector, Qdrant, n8n, NocoDB, optional Chatwoot |
+| Lab deploy | `infra/deploy-unraid.sh` + `infra/docker-compose.yml` | Pure `docker run` deployer for Unraid (`/mnt/cache_drive/appdata/ai-lab/`) + compose mirror |
 
 ## Custom Skills (`.agents/skills/` & `.claude/skills/`)
 | Skill | Use When |

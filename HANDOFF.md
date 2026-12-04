@@ -3,15 +3,14 @@
 - **Current branch:** feat/lab-and-workshop-1
 - **Last AI used:** Antigravity (Gemini 4 Neon High)
 - **Completed & verified:**
-  - Scaffolded `~/projects/automation-studio/` matching `new-project.sh` conventions (`AGENTS.md`, `CLAUDE.md` symlink, `.claude/settings.json` secret deny rules, `.agents/skills/` + `.claude/skills/` symlinks, `scripts/codemap.py`).
-  - Added 4 custom skills: `ghl-architect`, `make-architect`, `client-discovery`, `portfolio-packager` (alongside inherited `n8n-*` skills).
-  - Created Unraid lab stack (`infra/docker-compose.yml`), `.env.example`, `docs/UNRAID_LAB.md`, `docs/SPRINT_14_DAYS.md`.
-  - Created full specs, JSON test fixtures, `CASE_STUDY.md`, and executable curl test harnesses for Workshop 1 (Receipt OCR + HITL) and Workshop 2 (Sub-60s GHL Lead Triage), plus spec stubs for Workshops 3–6.
-  - Verified `codemap.py`, shell syntax (`bash -n`), and clean git status with zero secrets committed.
-- **Files modified:** Initial repo scaffold (`AGENTS.md`, `docs/*`, `infra/docker-compose.yml`, `.agents/skills/*`, `workflows/*`)
+  - Created & pushed private GitHub repo `RMDonesa/automation-studio` (`main` + `feat/lab-and-workshop-1`).
+  - Audited Unraid (`10.0.100.5`): verified ZFS appdata is `/mnt/cache_drive/appdata/` (388 GB free), no `docker compose` plugin installed, existing `n8n` (5678), `Unraid-Cloudflared-Tunnel`, and `go2rtc` running untouched.
+  - Added pure-Docker deployer `infra/deploy-unraid.sh`, updated paths to `/mnt/cache_drive/appdata/ai-lab/`, generated `chmod 600` secrets directly on NAS, and deployed isolated `ai-lab-net` core stack.
+  - Verified HTTP `200` on `ai-n8n` (`15678`), `ai-qdrant` (`16333`), and `ai-nocodb` (`18080`), with `ai-postgres` (pgvector) serving `n8n`, `nocodb`, and pre-created `chatwoot` DBs (~400 MB RAM total; `go2rtc` and existing `n8n` untouched).
+- **Files modified:** `AGENTS.md`, `docs/CODEMAP.md`, `docs/CODEMAP.generated.md`, `docs/UNRAID_LAB.md`, `docs/SPRINT_14_DAYS.md`, `infra/docker-compose.yml`, `infra/deploy-unraid.sh`, `HANDOFF.md`
 - **Not verified / risks:**
-  - `infra/docker-compose.yml` not yet deployed to Unraid (`10.0.100.5`) — waiting for user approval to SSH or manual copy to `/mnt/user/appdata/ai-lab/`.
-  - `n8n-mcp` not yet connected to `n8n-lab.rmdonesa.com`; GitHub remote not yet created.
+  - Cloudflare Tunnel public hostnames (`n8n-lab.rmdonesa.com` -> `10.0.100.5:15678`, `db-demo.rmdonesa.com` -> `10.0.100.5:18080`) and Cloudflare Access OTP policy (with `/webhook/*` Bypass) still need to be added in Cloudflare Zero Trust dashboard.
+  - Initial owner account in `ai-n8n` and `ai-nocodb` not yet created; `n8n-mcp` API key not yet wired into Claude Code / Antigravity.
 - **Current bug / blocker:** none
-- **Exact next step:** Deploy `infra/docker-compose.yml` to Unraid (`10.0.100.5`) behind Cloudflare Tunnel (`n8n-lab.rmdonesa.com`), wire `n8n-mcp`, then build & test Workshop 1 (`workflows/01-receipt-ocr-approval/SPEC.md`).
-- **Suggested model for next step:** Claude Code (Opus 5.5) with `n8n-mcp` for rapid n8n node/code authoring, or Antigravity for Cloudflare/Unraid setup & interactive demo UI.
+- **Exact next step:** Add `n8n-lab.rmdonesa.com` + `db-demo.rmdonesa.com` in Cloudflare Tunnel, create owner login + API key in `ai-n8n`, wire `n8n-mcp`, then build & test Workshop 1 (`workflows/01-receipt-ocr-approval/SPEC.md`).
+- **Suggested model for next step:** Claude Code (Opus 5.5) with `n8n-mcp` for Workshop 1 build & verification.

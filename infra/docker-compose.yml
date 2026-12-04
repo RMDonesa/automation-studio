@@ -1,6 +1,6 @@
 # ==============================================================================
 # RM Automation Studio — Unraid Self-Hosted AI Automation Lab
-# Deploy path on Unraid (10.0.100.5): /mnt/user/appdata/ai-lab/
+# Deploy path on Unraid (10.0.100.5): /mnt/cache_drive/appdata/ai-lab/
 # Safety: Isolated bridge network + custom host ports (never touches go2rtc!)
 #
 # Core Day 1 start:      docker compose up -d
@@ -23,7 +23,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-n8n}
     volumes:
-      - /mnt/user/appdata/ai-lab/postgres:/var/lib/postgresql/data
+      - /mnt/cache_drive/appdata/ai-lab/postgres:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB:-n8n}"]
       interval: 10s
@@ -41,7 +41,7 @@ services:
     environment:
       QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY}
     volumes:
-      - /mnt/user/appdata/ai-lab/qdrant:/qdrant/storage
+      - /mnt/cache_drive/appdata/ai-lab/qdrant:/qdrant/storage
     networks:
       - ai-lab-net
 
@@ -69,7 +69,7 @@ services:
       EXECUTIONS_DATA_MAX_AGE: 168
       N8N_DIAGNOSTICS_ENABLED: "false"
     volumes:
-      - /mnt/user/appdata/ai-lab/n8n:/home/node/.n8n
+      - /mnt/cache_drive/appdata/ai-lab/n8n:/home/node/.n8n
     depends_on:
       postgres:
         condition: service_healthy
@@ -87,7 +87,7 @@ services:
       NC_DB: "pg://postgres:5432?u=${POSTGRES_USER}&p=${POSTGRES_PASSWORD}&d=nocodb"
       NC_AUTH_JWT_SECRET: ${NOCODB_JWT_SECRET}
     volumes:
-      - /mnt/user/appdata/ai-lab/nocodb:/usr/app/data
+      - /mnt/cache_drive/appdata/ai-lab/nocodb:/usr/app/data
     depends_on:
       postgres:
         condition: service_healthy
@@ -102,7 +102,7 @@ services:
     restart: unless-stopped
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
     volumes:
-      - /mnt/user/appdata/ai-lab/redis:/data
+      - /mnt/cache_drive/appdata/ai-lab/redis:/data
     networks:
       - ai-lab-net
 
@@ -124,7 +124,7 @@ services:
       REDIS_URL: "redis://:${REDIS_PASSWORD}@redis:6379"
       ENABLE_ACCOUNT_SIGNUP: "false"
     volumes:
-      - /mnt/user/appdata/ai-lab/chatwoot:/app/storage
+      - /mnt/cache_drive/appdata/ai-lab/chatwoot:/app/storage
     depends_on:
       postgres:
         condition: service_healthy

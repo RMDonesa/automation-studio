@@ -8,6 +8,7 @@ Feature-level map: `docs/CODEMAP.md`.
 
 | File | Lines | Page title |
 | --- | --- | --- |
+| `infra/deploy-unraid.sh` | 121 |  |
 | `workflows/01-receipt-ocr-approval/tests/fire-webhook.sh` | 34 |  |
 | `workflows/02-lead-triage-ghl/tests/fire-webhook.sh` | 32 |  |
 

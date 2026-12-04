@@ -6,7 +6,7 @@ Hands-on AI & business workflow automation studio and client-delivery workbench 
 ## Safety & Secrets Rules
 - **Never read, print, or commit** `.env`, `.env.*`, `*.pem`, `*.key`, `credentials/`, or exported workflow JSONs containing real API keys, webhook secrets, or client PII.
 - New secrets go in `.env` (gitignored) + a placeholder line in `.env.example`.
-- **Hardware & NAS safety:** Never touch or modify `go2rtc` ports on Unraid (`10.0.100.5`). Keep all automation lab containers on the dedicated `ai-lab-net` Docker bridge and `/mnt/user/appdata/ai-lab/`.
+- **Hardware & NAS safety:** Never touch or modify `go2rtc` ports on Unraid (`10.0.100.5`). Keep all automation lab containers on the dedicated `ai-lab-net` Docker bridge and `/mnt/cache_drive/appdata/ai-lab/`.
 - **Ask before SSH:** Always ask before running any command over `ssh nas` or `ssh opi`, or any command that deletes files or restarts live services.
 - **MCP & instance isolation:** Connect write-capable MCP tools (`n8n-mcp`, GHL MCP) ONLY to lab/sandbox instances (`n8n-lab.rmdonesa.com`, GHL Developer Sandbox). Client production instances must be read-only unless explicitly approved per task.
 - **Git discipline:** Never edit `main` directly. Work on a feature branch (e.g., `feat/workshop-01-receipt-ocr`) and commit small working checkpoints.

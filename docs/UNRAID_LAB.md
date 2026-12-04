@@ -4,24 +4,14 @@ Isolated self-hosted sandbox & live portfolio demo stack on Unraid, exposed clea
 
 > **Safety reminder:** Never touch `go2rtc` ports on `10.0.100.5`. All containers below run on an isolated `ai-lab-net` bridge and custom ports (`15678`, `16333`, `18080`, `13000`) to avoid collisions with existing Unraid services.
 
-## 1. Deploy on Unraid (`/mnt/user/appdata/ai-lab/`)
-1. Create the directory on Unraid and copy `infra/docker-compose.yml` + your filled `.env`:
-   ```bash
-   mkdir -p /mnt/user/appdata/ai-lab
-   ```
-2. Ensure Postgres initializes the secondary databases (`nocodb`, `chatwoot`) on first start (or create them via `psql` once Postgres is up):
-   ```bash
-   docker exec -it ai-postgres psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE nocodb;"
-   docker exec -it ai-postgres psql -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE chatwoot;"
-   ```
-3. Bring up the core Day 1 stack (Postgres+pgvector, Qdrant, n8n, NocoDB):
-   ```bash
-   cd /mnt/user/appdata/ai-lab && docker compose up -d
-   ```
-4. On Day 4 (Workshop 3), enable Chatwoot + Redis without touching existing containers:
-   ```bash
-   cd /mnt/user/appdata/ai-lab && docker compose --profile chatwoot up -d
-   ```
+## 1. Deploy on Unraid (`/mnt/cache_drive/appdata/ai-lab/`)
+Unraid runs without the `docker compose` plugin by default, so use `infra/deploy-unraid.sh` (pure `docker run`, idempotent, uses `/mnt/cache_drive/appdata/ai-lab/.env` with `chmod 600`):
+```bash
+cd /mnt/cache_drive/appdata/ai-lab
+./deploy-unraid.sh core      # Day 1: ai-postgres (pgvector), ai-qdrant, ai-n8n, ai-nocodb
+./deploy-unraid.sh chatwoot  # Day 4: adds ai-redis + ai-chatwoot
+```
+*(If you install the Unraid Compose Manager plugin later, `infra/docker-compose.yml` mirrors the exact same stack.)*
 
 ## 2. Cloudflare Tunnel & Zero Trust Routing
 Add these Public Hostnames in Cloudflare Zero Trust (`Networks -> Tunnels`):
