@@ -3,14 +3,12 @@
 - **Current branch:** feat/lab-and-workshop-1
 - **Last AI used:** Antigravity (Gemini 4 Neon High)
 - **Completed & verified:**
-  - Created & pushed private GitHub repo `RMDonesa/automation-studio` (`main` + `feat/lab-and-workshop-1`).
-  - Audited Unraid (`10.0.100.5`): verified ZFS appdata is `/mnt/cache_drive/appdata/` (388 GB free), no `docker compose` plugin installed, existing `n8n` (5678), `Unraid-Cloudflared-Tunnel`, and `go2rtc` running untouched.
-  - Added pure-Docker deployer `infra/deploy-unraid.sh`, updated paths to `/mnt/cache_drive/appdata/ai-lab/`, generated `chmod 600` secrets directly on NAS, and deployed isolated `ai-lab-net` core stack.
-  - Verified HTTP `200` on `ai-n8n` (`15678`), `ai-qdrant` (`16333`), and `ai-nocodb` (`18080`), with `ai-postgres` (pgvector) serving `n8n`, `nocodb`, and pre-created `chatwoot` DBs (~400 MB RAM total; `go2rtc` and existing `n8n` untouched).
-- **Files modified:** `AGENTS.md`, `docs/CODEMAP.md`, `docs/CODEMAP.generated.md`, `docs/UNRAID_LAB.md`, `docs/SPRINT_14_DAYS.md`, `infra/docker-compose.yml`, `infra/deploy-unraid.sh`, `HANDOFF.md`
+  - Private GitHub repo `RMDonesa/automation-studio` live (`main` + `feat/lab-and-workshop-1`).
+  - Unraid AI lab deployed & verified (`ai-n8n` :15678, `ai-nocodb` :18080, `ai-qdrant` :16333, `ai-postgres` on `ai-lab-net`, `/mnt/cache_drive/appdata/ai-lab/`; existing `n8n` :5678 and `go2rtc` untouched).
+  - Pivoted operating model to **UI-First, Back-and-Forth, Self-Paced** (`docs/HOW_TO_USE.md`) with a **9-Case Real-World Problem Bank** (`docs/PROBLEM_BANK.md`) spanning n8n, Make.com, GoHighLevel, and Hybrid + AI — zero `.env`/MCP required per client; clean JSON/Blueprint/Snapshot handovers.
+- **Files modified:** `docs/HOW_TO_USE.md`, `docs/PROBLEM_BANK.md`, `docs/CODEMAP.md`, `docs/CODEMAP.generated.md`, `HANDOFF.md`
 - **Not verified / risks:**
-  - Cloudflare Tunnel public hostnames (`n8n-lab.rmdonesa.com` -> `10.0.100.5:15678`, `db-demo.rmdonesa.com` -> `10.0.100.5:18080`) and Cloudflare Access OTP policy (with `/webhook/*` Bypass) still need to be added in Cloudflare Zero Trust dashboard.
-  - Initial owner account in `ai-n8n` and `ai-nocodb` not yet created; `n8n-mcp` API key not yet wired into Claude Code / Antigravity.
+  - `ai-n8n` (`http://10.0.100.5:15678`) owner account not yet initialized; Cloudflare Tunnel (`n8n-lab.rmdonesa.com`) optional until external webhooks (Telegram/GHL) are needed.
 - **Current bug / blocker:** none
-- **Exact next step:** Add `n8n-lab.rmdonesa.com` + `db-demo.rmdonesa.com` in Cloudflare Tunnel, create owner login + API key in `ai-n8n`, wire `n8n-mcp`, then build & test Workshop 1 (`workflows/01-receipt-ocr-approval/SPEC.md`).
-- **Suggested model for next step:** Claude Code (Opus 5.5) with `n8n-mcp` for Workshop 1 build & verification.
+- **Exact next step:** Start **Case 01 (AI Email Receipt & Invoice Extractor)** in `ai-n8n` UI-first back-and-forth mode (user shares rough puzzle idea -> AI gives exact node-by-node breakdown & why -> user builds in UI -> debug & export portfolio handover).
+- **Suggested model for next step:** Antigravity (Gemini) or Claude Code (Sonnet/Opus) in UI-first Architect mode.
