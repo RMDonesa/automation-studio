@@ -3,12 +3,12 @@
 - **Current branch:** feat/lab-and-workshop-1
 - **Last AI used:** Antigravity (Gemini 4 Neon High)
 - **Completed & verified:**
-  - Private GitHub repo `RMDonesa/automation-studio` live (`main` + `feat/lab-and-workshop-1`).
-  - Unraid AI lab deployed & verified (`ai-n8n` :15678, `ai-nocodb` :18080, `ai-qdrant` :16333, `ai-postgres` on `ai-lab-net`, `/mnt/cache_drive/appdata/ai-lab/`; existing `n8n` :5678 and `go2rtc` untouched).
-  - Pivoted operating model to **UI-First, Back-and-Forth, Self-Paced** (`docs/HOW_TO_USE.md`) with a **9-Case Real-World Problem Bank** (`docs/PROBLEM_BANK.md`) spanning n8n, Make.com, GoHighLevel, and Hybrid + AI — zero `.env`/MCP required per client; clean JSON/Blueprint/Snapshot handovers.
-- **Files modified:** `docs/HOW_TO_USE.md`, `docs/PROBLEM_BANK.md`, `docs/CODEMAP.md`, `docs/CODEMAP.generated.md`, `HANDOFF.md`
+  - Private GitHub repo `RMDonesa/automation-studio` live (`main` + `feat/lab-and-workshop-1`) and Unraid AI lab deployed & verified (`ai-n8n` :15678, `ai-nocodb` :18080, `ai-qdrant` :16333, `ai-postgres` on `/mnt/cache_drive/appdata/ai-lab/`; existing `n8n` :5678 and `go2rtc` untouched).
+  - Created `docs/PLATFORM_PLAYBOOK.md` covering 10 major automation platforms (n8n, Make, Zapier, GoHighLevel, Power Automate, ManyChat, Activepieces, Gumloop, Retell/Vapi, Native CRM/DB) with billing units, monthly cost benchmarks, pros/cons, and client advisory tree.
+  - Aligned `workflows/01` through `10` 1-to-1 with `docs/PROBLEM_BANK.md` and wrote complete `WORKED_SOLUTION.md` guides for **all 10 cases** (each with multi-platform cost/pros/cons, exact step-by-step UI node explanations + reuse ideas, cross-platform comparisons, and clean handover checklists).
+- **Files modified:** `docs/PLATFORM_PLAYBOOK.md`, `docs/PROBLEM_BANK.md`, `docs/CODEMAP.md`, `docs/CODEMAP.generated.md`, `README.md`, `HANDOFF.md`, `workflows/01..10/WORKED_SOLUTION.md`
 - **Not verified / risks:**
-  - `ai-n8n` (`http://10.0.100.5:15678`) owner account not yet initialized; Cloudflare Tunnel (`n8n-lab.rmdonesa.com`) optional until external webhooks (Telegram/GHL) are needed.
+  - User has not yet built Case 01 in `http://10.0.100.5:15678` or created Make/GHL sandbox accounts (by design — self-paced).
 - **Current bug / blocker:** none
-- **Exact next step:** Start **Case 01 (AI Email Receipt & Invoice Extractor)** in `ai-n8n` UI-first back-and-forth mode (user shares rough puzzle idea -> AI gives exact node-by-node breakdown & why -> user builds in UI -> debug & export portfolio handover).
-- **Suggested model for next step:** Antigravity (Gemini) or Claude Code (Sonnet/Opus) in UI-first Architect mode.
+- **Exact next step:** User reads `docs/PLATFORM_PLAYBOOK.md` + `workflows/01-receipt-ocr-approval/WORKED_SOLUTION.md` and starts replicating Case 01 in `ai-n8n` (`http://10.0.100.5:15678`), pasting any UI errors/screenshots back for live debugging — or flips to Stage 2 Mock Client Challenges once familiar.
+- **Suggested model for next step:** Antigravity (Gemini) or Claude Code (Sonnet 5.5) for UI-first walkthroughs & debugging.

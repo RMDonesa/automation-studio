@@ -4,10 +4,19 @@
 
 ---
 
-## Which Tool Fits Best? (The Puzzle Decision)
-- **Best Primary Tool: n8n** — Handles PDF/image binaries cleanly, runs unlimited checks/loops for \$0 on self-hosted Docker, and has native AI Structured Output + Telegram callback buttons.
-- **Alternative (Cloud-Only Client): Make.com** — Great if the client refuses self-hosting and processes `< 500` receipts/month. Slightly pricier per operation, very visual.
-- **Where GoHighLevel (GHL) Fits:** GHL is a *sales/marketing CRM*, NOT an accounting/OCR engine — you would **never** build receipt OCR inside GHL alone. (Only connect GHL here if the client wants an internal task or SMS alert sent through GHL.)
+## Platform & Cost Comparison (What to Tell a Client — 1,000 Receipts/Month)
+
+| Platform | Billing Mechanism | Est. Monthly Cost (1k Receipts) | Pros | Cons | Handover Ease |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **n8n (Self-Hosted)** ⭐ | Server only (+ ~\$2 LLM API) | **\$6–\$20/mo** (VPS) | Unlimited runs, best binary/PDF + strict JSON + Telegram HITL, 100% data privacy. | Needs VPS/Docker hosting (great retainer upsell for you!). | Export/import `.json` |
+| **Make.com** | Per Credit (~7 ops/receipt) | **~\$9–\$16/mo** (+ LLM) | Visual canvas, built-in **Data Store** for dedupe, zero servers, `Break` auto-retry. | Multi-attachment emails multiply ops; Excel-like formulas harder than JS math. | Import Blueprint `.json` |
+| **Zapier** | Per Task (~5 tasks/receipt) | **~\$70–\$100/mo** (+ LLM) | Fastest for non-tech teams; 10,000+ accounting connectors (QuickBooks/Xero). | Clunky binary PDF OCR handling; expensive once volume exceeds 750 tasks/mo. | Share Zap template link |
+| **Power Automate** | Per User / AI Builder credits | **\$15/user + AI credits** | Native for corporate **Outlook + SharePoint + Teams** approvals (built-in "Start and wait for an approval" card!). | Confusing licensing; AI Builder add-on costs extra fast. | Export Solution `.zip` |
+| **GoHighLevel** | Flat CRM (\$97+) | **Wrong tool** | N/A — GHL is a sales CRM, not an accounting/OCR engine. | Cannot parse PDF line items or run math guardrails natively. | N/A |
+
+**Freelancer Recommendation:** Recommend **n8n** for ops-heavy or privacy-conscious SMBs, **Make.com** for cloud-only SMBs under 1k receipts/mo, and **Power Automate** *only* if the client is a strict Microsoft 365 (Outlook/Teams/SharePoint) company.
+
+*(Bonus — how Zapier & Power Automate differ here: in **Zapier**, you use `Gmail → New Attachment` + `AI by Zapier / OpenAI` + `Storage by Zapier` (dedupe) + `Paths` (Auto vs Review) + `Slack`; in **Power Automate**, you use `When a new email arrives (Outlook)` → `AI Builder / HTTP to OpenAI` → `Start and wait for an approval` (native Teams button!) → `SharePoint / Excel`.)*
 
 ---
 

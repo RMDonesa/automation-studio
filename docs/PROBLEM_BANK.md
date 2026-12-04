@@ -1,92 +1,26 @@
-# Real-World Client Problem Bank (Self-Paced Portfolio Workshops)
+# Real-World Client Problem Bank (10 Worked Solutions Across All Major Platforms)
 
-Pick **one case at a time** at your own pace. Every case is modeled on a real paid freelance/agency job, teaches specific UI building blocks, and produces a **portable client handover package** (credential-free n8n JSON / Make Blueprint / GHL Snapshot checklist + 1-page Handover & ROI Summary).
+Pick **one case at a time** at your own pace. Every case below includes a complete **`WORKED_SOLUTION.md`** covering:
+- **Multi-platform cost & pros/cons matrix** (so you can answer client budget questions confidently!)
+- **Exact step-by-step UI breakdown** (*what each node/module does simply*, *exact settings*, and *other client use cases* where you'll reuse it)
+- **Side-by-side comparison across alternative tools** (n8n, Make, Zapier, GoHighLevel, Power Automate, ManyChat, Activepieces, Gumloop, Voiceflow, Retell AI / Vapi, & native CRM automations)
+- **Clean, portable client handover checklist**
 
-> **How we work on each case (UI-First, Back-and-Forth):**
-> 1. You pick a case below (and which app you want to build it in).
-> 2. Tell Claude / Antigravity how *you* think you'd puzzle it together (even a rough 3-line guess).
-> 3. AI critiques/refines the architecture and gives you the **exact node-by-node UI build guide + why each step exists**.
-> 4. **You build it in the UI**, test edge cases, paste any error/screenshot back to debug together, and export the clean portfolio asset.
-
----
-
-## Track A — n8n Core & AI Mastery (Start Here on Your Unraid NAS)
-
-### Case 01: AI Email Receipt & Invoice Extractor with Approval Gate
-- **Client Brief:** *"Our ops team wastes 6 hours/week opening emailed PDF invoices and phone photos of receipts, typing totals into a tracker, and chasing manager sign-off for purchases over \$200. Automate extraction, catch duplicates/bad math, auto-log small approved vendors, and send big/unknown ones to Telegram/Slack for 1-click approval."*
-- **Primary App:** **n8n** (`ai-n8n` on Unraid) + Vision/LLM + NocoDB/Google Sheets + Telegram
-- **Cross-App Drill:** Rebuild a streamlined version in **Make.com** (Google Sheets + Slack) to compare binary handling & ops cost.
-- **UI Features You'll Master:** Webhook & Gmail Triggers, Binary/Attachments, AI Structured Output (strict JSON), IF/Switch routing, SHA-256 deduplication, Telegram inline approval callbacks, Error Trigger.
-- **Starter Spec & Fixtures:** `workflows/01-receipt-ocr-approval/SPEC.md`
-
-### Case 02: AI Support & Executive Email Triage Copilot (Draft-First)
-- **Client Brief:** *"My inbox gets 80+ mixed emails a day — urgent client bugs, sales leads, billing receipts, and spam. Auto-label everything, ignore newsletters at zero AI cost, draft context-aware replies inside Gmail (never auto-send!), route receipts to our accounting workflow, and send me an 8 AM daily summary."*
-- **Primary App:** **n8n** + Gmail + LLM Classifier + Telegram/Slack
-- **Cross-App Drill:** **Make.com** Gmail Watch + Router + Create Draft.
-- **UI Features You'll Master:** Gmail filters, zero-token pre-filtering, LLM classification, creating threaded Gmail **Drafts** (`threadId`), calling a **Sub-Workflow** (chaining straight into Case 01!), Schedule Trigger digest.
-- **Starter Spec:** `workflows/04-email-triage-copilot/SPEC.md`
-
-### Case 03: Omnichannel RAG AI Support & Booking Bot with Human Handover
-- **Client Brief:** *"We want a 24/7 AI chat assistant trained ONLY on our PDFs/FAQs that can answer questions and book calendar calls — but it must never invent pricing, and if a customer gets angry or asks for a refund, it must immediately hand off to a human and stay completely silent."*
-- **Primary App:** **n8n** (AI Agent + Qdrant on Unraid + Postgres Memory + Chatwoot/Telegram + Calendar)
-- **Hybrid Option:** Wire into **GoHighLevel Conversations** for agency clients.
-- **UI Features You'll Master:** Vector Store ingestion & stale-doc cleanup, AI Agent node, Tools (KB Search, Calendar, Escalate), Memory keyed by `conversation_id`, `human_takeover` kill-switch.
-- **Starter Spec:** `workflows/03-rag-support-bot/SPEC.md`
+> **Start with [PLATFORM_PLAYBOOK.md](PLATFORM_PLAYBOOK.md)** to learn the 5 billing mechanisms (per-task vs per-credit vs per-execution vs self-hosted vs flat/minute) before quoting any client.
 
 ---
 
-## Track B — Make.com Visual Middleware & SMB Ops (Free Account)
+## Master Case Index (`workflows/01` – `10`)
 
-### Case 04: Multi-Item E-Commerce / Form Order Processor & Inventory Sync
-- **Client Brief:** *"When a new order arrives via webhook (with 3–15 line items), split each item, check/update stock in Airtable/Sheets, generate a clean consolidated packing summary for Slack, and retry gracefully if the spreadsheet API rate-limits."*
-- **Primary App:** **Make.com** (Free tier — 1,000 ops/mo)
-- **Cross-App Drill:** Compare against **n8n** `Split Out` + `Aggregate` nodes (see why Make ops multiply on loops!).
-- **UI Features You'll Master:** Custom Webhooks, Routers, Filters, **Iterators**, **Array/Text Aggregators**, Data Stores (dedupe), Error Directives (`Break` / `Resume` / `Ignore`).
-
-### Case 05: AI Content Repurposing Pipeline (1 Source → Multi-Channel Kit)
-- **Client Brief:** *"Whenever I drop a YouTube transcript or blog draft into a Google Drive folder (or Notion row), automatically generate a LinkedIn post, X thread, and short email newsletter in our brand voice, save them for review in a tracker, and ping me when ready."*
-- **Primary App:** **Make.com** + OpenAI/Claude + Google Drive / Google Sheets (or Notion)
-- **Cross-App Drill:** **n8n** parallel branches + Merge.
-- **UI Features You'll Master:** File watchers, parallel Router branches, structured prompt chaining, status-driven review trackers.
-
----
-
-## Track C — GoHighLevel (GHL) Agency & Local Business CRM (Free Dev Sandbox / Trial)
-
-### Case 06: Local Business "Speed-to-Lead & Missed-Call Text-Back" Snapshot
-- **Client Brief:** *"We run a dental clinic / home-services business. When someone submits a web form or misses a call, text them back within 30 seconds, move them through a clean sales pipeline, remind them before booked appointments, and auto-request a Google Review 2 hours after completion."*
-- **Primary App:** **Pure GoHighLevel** (Dev Sandbox or 14-day trial)
-- **UI Features You'll Master:** Pipelines & Opportunities, Custom Fields, **Custom Values** (making Snapshots portable across clients!), Forms, Calendars, native GHL Workflows (Triggers, Wait steps, If/Else, SMS/Email, Review Requests).
-
-### Case 07: AI Lead Qualification, Enrichment & CRM Router (The Flagship Hybrid)
-- **Client Brief:** *"Leads from our website and Meta Ads have huge variance — some are \$5k enterprise buyers, others are spam or tire-kickers. Research the lead's company automatically, score them Hot/Warm/Cold with AI, block spam from our CRM, upsert real leads into GoHighLevel with custom fields and pipeline stage, and alert sales in under 60 seconds."*
-- **Primary App:** **GoHighLevel + n8n + AI** (Hybrid!)
-- **Cross-App Option:** **GoHighLevel + Make.com + AI** (for cloud-only clients).
-- **UI Features You'll Master:** GHL Outbound Webhooks, GHL API v2 (`/contacts/upsert`, `Version` header, PIT auth), infinite-loop prevention tags (`sync:n8n`), safe website scraping (skipping `@gmail.com`), CRM-agnostic sub-workflow adapters.
-- **Starter Spec & Fixtures:** `workflows/02-lead-triage-ghl/SPEC.md`
-
----
-
-## Track D — High-Ticket Retainer & Migration Offers (Hybrid / All Apps)
-
-### Case 08: Cold Lead Database Reactivation & AI Appointment Setter
-- **Client Brief:** *"We have 1,500 old leads sitting dead in GoHighLevel. Slowly re-engage 20/day during business hours with personalized check-ins, let AI handle replies and book calendar slots, and immediately enable Do-Not-Disturb if anyone replies STOP."*
-- **Primary App:** **GoHighLevel + n8n + AI** (+ optional free-credit **Retell AI / Vapi** voice webhook)
-- **UI Features You'll Master:** Throttled batching, timezone quiet-hours guards, two-way GHL conversation webhooks, mandatory DND/opt-out compliance.
-- **Starter Spec:** `workflows/05-ghl-reactivation-voice/SPEC.md`
-
-### Case 09: The "Zapier Cost-Killer" Migration & Global Error Monitor
-- **Client Brief:** *"We pay \$350/month on Zapier for an 8-step order workflow with a 10-item loop, and it silently fails when APIs time out. Migrate it to Make or self-hosted n8n, prove the monthly savings, and add instant failure alerts with an incident log."*
-- **Primary App:** **Zapier (audit) → Make.com & n8n (migration)**
-- **UI Features You'll Master:** Auditing Zap tasks vs Make ops vs n8n executions, adding idempotency & retries during migration, global n8n Error Trigger → Telegram + NocoDB incident tracker.
-- **Starter Spec:** `workflows/06-zapier-migration-monitor/SPEC.md`
-
----
-
-## Sandbox Accounts Needed (Only Create When You Reach That Track)
-| Track | Account Needed | Cost |
-| :--- | :--- | :--- |
-| **Track A (n8n)** | Already live on your Unraid NAS (`http://10.0.100.5:15678`) + test Gmail + Telegram Bot (`@BotFather`) + Gemini/OpenAI API key | \$0 (~\$2–\$5 LLM credit) |
-| **Track B (Make)** | Free Make.com account (no card needed, 1,000 ops/mo) | \$0 |
-| **Track C (GHL)** | Free GHL Marketplace Developer Sandbox (`developers.gohighlevel.com` → Testing → Create App Test Account) or timed 14-day trial | \$0 |
-| **Track D (Zapier)** | Free Zapier account (100 tasks/mo) for migration audit only | \$0 |
+| # | Case & Worked Solution | Primary Tool | Alternatives Compared Inside | Core Mechanism Learned |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | [Receipt & Invoice OCR + Approval Gate](../workflows/01-receipt-ocr-approval/WORKED_SOLUTION.md) | **n8n** + AI | Make, Zapier, Power Automate | Binary/PDF OCR, strict JSON, dedupe hash, deterministic math, HITL Telegram |
+| **02** | [AI Email Triage & Draft Copilot](../workflows/02-email-triage-copilot/WORKED_SOLUTION.md) | **n8n** + Gmail | Make, Zapier, Power Automate | Zero-token pre-filter, Text Classifier, threaded Gmail Drafts, Sub-Workflow chaining |
+| **03** | [Omnichannel RAG Support & Booking Bot](../workflows/03-rag-support-bot/WORKED_SOLUTION.md) | **n8n** + Qdrant | Voiceflow/Botpress, GHL Conversation AI | Vector DB ingestion & cleanup, AI Agent Tools, Postgres memory, `human_takeover` kill-switch |
+| **04** | [Multi-Item Order Processor & Inventory Sync](../workflows/04-order-sync-loops/WORKED_SOLUTION.md) | **Make.com** | n8n, Zapier, Activepieces, Shopify Flow | Webhooks, Data Store dedupe, **Iterator → Text Aggregator**, `Break` error auto-retry, loop cost math |
+| **05** | [AI Content Repurposing Pipeline](../workflows/05-content-repurposing/WORKED_SOLUTION.md) | **Make.com** | Gumloop, n8n, Zapier, Airtable Native | Two-stage prompting (Brief → Brand Voice), parallel Routers, human approval tracker |
+| **06** | [Local Business Speed-to-Lead & Reviews](../workflows/06-ghl-speed-to-lead-snapshot/WORKED_SOLUTION.md) | **GoHighLevel** | HubSpot+Calendly+Zapier+Twilio, n8n stack | Portable **Snapshots & Custom Values**, Missed-Call Text-Back, `Stop on Response`, Review Requests |
+| **07** | [AI Lead Enrichment, Scoring & CRM Router](../workflows/07-lead-triage-ghl-hybrid/WORKED_SOLUTION.md) | **GHL + n8n** | GHL+Make, HubSpot+Zapier, Activepieces | Free website scraping (5s timeout, skip `@gmail`), GHL API v2 `/contacts/upsert`, `sync:n8n` loop guard |
+| **08** | [Cold Lead Reactivation & AI SMS/Voice Setter](../workflows/08-ghl-reactivation-voice/WORKED_SOLUTION.md) | **GHL + n8n** | Retell AI / Vapi, GHL Native Voice AI, Make | Throttled batching (20/day), quiet hours, mandatory deterministic `STOP`/DND guard, Voice AI webhooks |
+| **09** | ["Zapier Cost-Killer" Migration & Error Monitor](../workflows/09-zapier-cost-killer-monitor/WORKED_SOLUTION.md) | **Zapier → n8n / Make** | Make, n8n Cloud/Self-Hosted, Activepieces | Zap-to-Make/n8n mapping, 48h shadow cutover, ROI savings math, Global Error Trigger + incident log |
+| **10** | [IG / FB Comment-to-DM Lead Funnel + CRM](../workflows/10-social-dm-lead-funnel/WORKED_SOLUTION.md) | **ManyChat + n8n/Make** | GHL Native Social DM, Raw Meta API | Comment-to-DM triggers, Meta 24h window rule, ManyChat External Request → CRM upsert & closer alert |
