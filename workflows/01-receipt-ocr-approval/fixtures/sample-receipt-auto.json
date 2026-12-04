@@ -1,0 +1,7 @@
+{
+  "message_id": "msg-demo-001",
+  "sender": "billing@cloudflare.com",
+  "subject": "Your Cloudflare Invoice #CF-2026-1201",
+  "received_at": "2026-12-04T08:15:00+08:00",
+  "raw_text": "Cloudflare, Inc. Invoice #CF-2026-1201 Date: 2026-12-01. Pro Plan Renewal Qty 1 $20.00. Tax $0.00. Total Due: $20.00 USD. Paid."
+}

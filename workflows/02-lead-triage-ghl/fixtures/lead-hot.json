@@ -1,0 +1,10 @@
+{
+  "source": "website-contact-form",
+  "first_name": "Marco",
+  "last_name": "Reyes",
+  "email": "marco@acme-logistics.example",
+  "phone": "+15550104422",
+  "company": "Acme Regional Logistics",
+  "budget": "$3,000 - $5,000",
+  "message": "We currently pay $480/mo on Zapier and our dispatch team still manually enters 200 PDF delivery receipts a week into Airtable and HubSpot. Looking to migrate to n8n + GHL ASAP this month."
+}

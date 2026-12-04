@@ -1,0 +1,17 @@
+# Session Handoff
+- **Date:** 2026-12-04
+- **Current branch:** feat/lab-and-workshop-1
+- **Last AI used:** Antigravity (Gemini 4 Neon High)
+- **Completed & verified:**
+  - Scaffolded `~/projects/automation-studio/` matching `new-project.sh` conventions (`AGENTS.md`, `CLAUDE.md` symlink, `.claude/settings.json` secret deny rules, `.agents/skills/` + `.claude/skills/` symlinks, `scripts/codemap.py`).
+  - Added 4 custom skills: `ghl-architect`, `make-architect`, `client-discovery`, `portfolio-packager` (alongside inherited `n8n-*` skills).
+  - Created Unraid lab stack (`infra/docker-compose.yml`), `.env.example`, `docs/UNRAID_LAB.md`, `docs/SPRINT_14_DAYS.md`.
+  - Created full specs, JSON test fixtures, `CASE_STUDY.md`, and executable curl test harnesses for Workshop 1 (Receipt OCR + HITL) and Workshop 2 (Sub-60s GHL Lead Triage), plus spec stubs for Workshops 3–6.
+  - Verified `codemap.py`, shell syntax (`bash -n`), and clean git status with zero secrets committed.
+- **Files modified:** Initial repo scaffold (`AGENTS.md`, `docs/*`, `infra/docker-compose.yml`, `.agents/skills/*`, `workflows/*`)
+- **Not verified / risks:**
+  - `infra/docker-compose.yml` not yet deployed to Unraid (`10.0.100.5`) — waiting for user approval to SSH or manual copy to `/mnt/user/appdata/ai-lab/`.
+  - `n8n-mcp` not yet connected to `n8n-lab.rmdonesa.com`; GitHub remote not yet created.
+- **Current bug / blocker:** none
+- **Exact next step:** Deploy `infra/docker-compose.yml` to Unraid (`10.0.100.5`) behind Cloudflare Tunnel (`n8n-lab.rmdonesa.com`), wire `n8n-mcp`, then build & test Workshop 1 (`workflows/01-receipt-ocr-approval/SPEC.md`).
+- **Suggested model for next step:** Claude Code (Opus 5.5) with `n8n-mcp` for rapid n8n node/code authoring, or Antigravity for Cloudflare/Unraid setup & interactive demo UI.

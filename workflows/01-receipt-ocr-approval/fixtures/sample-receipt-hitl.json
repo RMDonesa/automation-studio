@@ -1,0 +1,7 @@
+{
+  "message_id": "msg-demo-002",
+  "sender": "sales@unknown-parts-supplier.example",
+  "subject": "Invoice #UPS-8841 - Rack UPS Batteries",
+  "received_at": "2026-12-04T09:30:00+08:00",
+  "raw_text": "Unknown Parts Supplier LLC. Invoice #UPS-8841 Date: 2026-12-04. 24V LiFePO4 Replacement Cells x4 @ $110.00 = $440.00. Tax $52.80. Total: $492.80 USD."
+}

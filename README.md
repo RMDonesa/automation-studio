@@ -1,0 +1,16 @@
+# RM Automation Studio
+
+AI & business workflow automation workbench for **n8n**, **GoHighLevel (GHL)**, **Make.com**, and **Zapier migrations** — engineered for both **Antigravity (Gemini)** and **Claude Code** with shared rules (`AGENTS.md` / `CLAUDE.md`), built-in skills, curl test harnesses, and a self-hosted Unraid NAS lab.
+
+## Quick Start
+1. Review [docs/SPRINT_14_DAYS.md](docs/SPRINT_14_DAYS.md) and [docs/UNRAID_LAB.md](docs/UNRAID_LAB.md).
+2. Copy `.env.example` to `.env` and fill in your lab keys (never commit `.env`).
+3. Deploy `infra/docker-compose.yml` to Unraid (`/mnt/user/appdata/ai-lab/`) behind Cloudflare Tunnel.
+4. Start building on a feature branch:
+   ```bash
+   git checkout -b feat/workshop-01-receipt-ocr
+   ```
+5. Fire the Workshop 1 test harness once your n8n webhook is live:
+   ```bash
+   ./workflows/01-receipt-ocr-approval/tests/fire-webhook.sh
+   ```
