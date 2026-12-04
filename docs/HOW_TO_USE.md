@@ -36,14 +36,13 @@ Once you recognize the building blocks across n8n, Make, and GHL:
 
 ---
 
-## 3. One-Time Unraid Lab Finish (Only ~10 Minutes for Track A)
+## 3. Where to Practice (Zero Extra NAS Containers Needed!)
 
-Your containers (`ai-n8n`, `ai-nocodb`, `ai-qdrant`, `ai-postgres`) are already running on `10.0.100.5`:
-- **LAN access right now (works immediately, zero Cloudflare setup needed to start learning!):**
-  - n8n Lab: `http://10.0.100.5:15678`
-  - NocoDB: `http://10.0.100.5:18080`
-  - Qdrant: `http://10.0.100.5:16333/dashboard`
-- **When you need external webhooks (Telegram callbacks, GHL webhooks, live demos):** Add `n8n-lab.rmdonesa.com → http://10.0.100.5:15678` (with Cloudflare Access OTP on UI + **Bypass** on `/webhook/*`) and `db-demo.rmdonesa.com → http://10.0.100.5:18080` in your existing `Unraid-Cloudflared-Tunnel` (see [UNRAID_LAB.md](UNRAID_LAB.md)).
+- **n8n:** Use your **existing `n8n` container** on Unraid (`http://10.0.100.5:5678` or your existing `rmdonesa.com` tunnel) with a clean `Portfolio / Lab` tag or folder!
+- **Databases / Trackers:** Use **Google Sheets** or **Airtable (free tier)** — that's what 90% of real freelance clients use anyway.
+- **RAG Vector Store (Case 03):** Use n8n's built-in **Simple / In-Memory Vector Store** or **Supabase free tier (`pgvector`)**.
+- **Other Platforms:** Open free sandboxes only when you reach those cases (**Make Free**, **GHL Dev Sandbox**, **Zapier Free**, **ManyChat Free**).
+- *(Optional later: `infra/deploy-unraid.sh` and `infra/docker-compose.yml` stay in the repo as a ready-to-spin-up blueprint if you ever want a dedicated self-hosted client demo stack.)*
 
 ---
 

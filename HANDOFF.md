@@ -3,12 +3,11 @@
 - **Current branch:** feat/lab-and-workshop-1
 - **Last AI used:** Antigravity (Gemini 4 Neon High)
 - **Completed & verified:**
-  - Private GitHub repo `RMDonesa/automation-studio` live (`main` + `feat/lab-and-workshop-1`) and Unraid AI lab deployed & verified (`ai-n8n` :15678, `ai-nocodb` :18080, `ai-qdrant` :16333, `ai-postgres` on `/mnt/cache_drive/appdata/ai-lab/`; existing `n8n` :5678 and `go2rtc` untouched).
-  - Created `docs/PLATFORM_PLAYBOOK.md` covering 10 major automation platforms (n8n, Make, Zapier, GoHighLevel, Power Automate, ManyChat, Activepieces, Gumloop, Retell/Vapi, Native CRM/DB) with billing units, monthly cost benchmarks, pros/cons, and client advisory tree.
-  - Aligned `workflows/01` through `10` 1-to-1 with `docs/PROBLEM_BANK.md` and wrote complete `WORKED_SOLUTION.md` guides for **all 10 cases** (each with multi-platform cost/pros/cons, exact step-by-step UI node explanations + reuse ideas, cross-platform comparisons, and clean handover checklists).
-- **Files modified:** `docs/PLATFORM_PLAYBOOK.md`, `docs/PROBLEM_BANK.md`, `docs/CODEMAP.md`, `docs/CODEMAP.generated.md`, `README.md`, `HANDOFF.md`, `workflows/01..10/WORKED_SOLUTION.md`
+  - Private GitHub repo `RMDonesa/automation-studio` live (`main` + `feat/lab-and-workshop-1`) with `docs/PLATFORM_PLAYBOOK.md` (10 platforms), `docs/PROBLEM_BANK.md`, `docs/HOW_TO_USE.md`, and complete `WORKED_SOLUTION.md` guides for **all 10 cases (`workflows/01`–`10`)**.
+  - Cleaned up the 4 extra NAS containers (`ai-n8n`, `ai-nocodb`, `ai-postgres`, `ai-qdrant`), `ai-lab-net`, unused images, and `/mnt/cache_drive/appdata/ai-lab/` — existing `n8n` (`5678`), `postgresql17`, `Unraid-Cloudflared-Tunnel`, and `go2rtc` verified untouched (`6.5 GiB` RAM available).
+- **Files modified:** `docs/HOW_TO_USE.md`, `HANDOFF.md`
 - **Not verified / risks:**
-  - User has not yet built Case 01 in `http://10.0.100.5:15678` or created Make/GHL sandbox accounts (by design — self-paced).
+  - `infra/` kept in repo as optional reference only (not deployed on NAS).
 - **Current bug / blocker:** none
-- **Exact next step:** User reads `docs/PLATFORM_PLAYBOOK.md` + `workflows/01-receipt-ocr-approval/WORKED_SOLUTION.md` and starts replicating Case 01 in `ai-n8n` (`http://10.0.100.5:15678`), pasting any UI errors/screenshots back for live debugging — or flips to Stage 2 Mock Client Challenges once familiar.
-- **Suggested model for next step:** Antigravity (Gemini) or Claude Code (Sonnet 5.5) for UI-first walkthroughs & debugging.
+- **Exact next step:** Read `docs/PLATFORM_PLAYBOOK.md` + `workflows/01-receipt-ocr-approval/WORKED_SOLUTION.md`, then replicate Case 01 in your existing `n8n` (`http://10.0.100.5:5678`) using Google Sheets/Airtable — paste any UI errors/screenshots back to debug together.
+- **Suggested model for next step:** Antigravity (Gemini) or Claude Code (Sonnet 5.5) in UI-first Architect mode.
