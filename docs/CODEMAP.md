@@ -7,6 +7,7 @@ Read this file first before searching the repo. After adding or moving files, ru
 | :--- | :--- | :--- |
 | Rules (shared) | `AGENTS.md` (`CLAUDE.md` symlink) | Safety, secrets, MCP isolation, engineering bar, relay rules |
 | Session handoff | `HANDOFF.md` | Latest Claude Code <-> Antigravity checkpoint |
+| Operating guide | `docs/HOW_TO_USE.md` | Full how-to manual, Day 1–14 prompts/playbook, & client project SOP |
 | 14-day plan | `docs/SPRINT_14_DAYS.md` | Accelerated build checklist & exit criteria |
 | Unraid lab guide | `docs/UNRAID_LAB.md` | Docker Compose deploy, Cloudflare Tunnel, MCP wiring |
 | Lab deploy | `infra/deploy-unraid.sh` + `infra/docker-compose.yml` | Pure `docker run` deployer for Unraid (`/mnt/cache_drive/appdata/ai-lab/`) + compose mirror |
