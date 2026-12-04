@@ -19,17 +19,20 @@ This workspace is your **self-paced, problem-driven automation studio** for mast
 
 ---
 
-## 2. How Every Workshop Session Works (Back-and-Forth Loop)
+## 2. The 2-Stage Learning Loop (Worked Examples → Mock Client Challenges)
 
-1. **Pick a Case** from [PROBLEM_BANK.md](PROBLEM_BANK.md) (start with Track A on your Unraid `ai-n8n`).
-2. **Puzzle First (2 minutes):** Tell Claude or Antigravity how *you* would solve it (even roughly: *"Trigger on Gmail → send PDF to Gemini → if > \$200 ping Telegram"*).
-3. **Get the Exact UI Blueprint:** AI critiques/refines your plan, explains *why* each tool/node fits, and gives you a **step-by-step UI guide** (exact node name, settings, expressions, JSON schema, and gotchas).
-4. **Build & Test in the UI:** Replicate it node-by-node in n8n / Make / GHL. Test every node as you add it.
-5. **Debug Back-and-Forth:** Paste any error message, weird JSON payload, or screenshot into chat → we fix it together → break-test edge cases (duplicates, missing fields, bad inputs).
-6. **Save to Your Portfolio:**
-   - Export the clean, credential-free workflow JSON / Make Blueprint / GHL checklist into `workflows/<nn-slug>/`.
-   - Ask AI (with `.agents/skills/portfolio-packager/SKILL.md`) to generate your 1-page `CASE_STUDY.md` + **Client Handover Doc** you can forward straight to prospects.
-   - Run `/handoff` before ending or switching between Claude Code and Antigravity.
+### Stage 1 — Familiarization (Worked Solutions + UI Replication)
+For your first few cases on each app (n8n, Make, GHL):
+1. Open the case's `WORKED_SOLUTION.md` (or ask AI to generate one for the next case in [PROBLEM_BANK.md](PROBLEM_BANK.md)).
+2. Read **why** each tool/node was chosen, **what it does simply**, and **other client use cases** where that exact Lego brick gets reused.
+3. Replicate it step-by-step in the UI (`http://10.0.100.5:15678`, Make, or GHL), pasting any error/screenshot back to debug together.
+4. Export the clean, credential-free JSON / Blueprint into `workflows/<nn-slug>/` as a portfolio asset.
+
+### Stage 2 — Confidence Testing (Mock Client Mode)
+Once you recognize the building blocks across n8n, Make, and GHL:
+1. Ask AI for an **unseen real-world client brief** (or bring a real Upwork job post).
+2. **You** propose the toolset and node puzzle from scratch first.
+3. AI critiques your design (catching edge cases, cost traps, loop bugs, and handover pitfalls), then you build & package it into a client-ready portfolio piece.
 
 ---
 

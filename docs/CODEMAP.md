@@ -26,7 +26,7 @@ Read this file first before searching the repo. After adding or moving files, ru
 ## Workflows (`workflows/`)
 | # | Folder | Platforms | Status | Test Harness |
 | :--- | :--- | :--- | :--- | :--- |
-| 01 | `workflows/01-receipt-ocr-approval/` | n8n + Make | Spec + fixtures ready | `tests/fire-webhook.sh` |
+| 01 | `workflows/01-receipt-ocr-approval/` | n8n + Make | Worked solution + fixtures ready (`WORKED_SOLUTION.md`) | `tests/fire-webhook.sh` |
 | 02 | `workflows/02-lead-triage-ghl/` | n8n + GHL API v2 + NocoDB | Spec + fixtures ready | `tests/fire-webhook.sh` |
 | 03 | `workflows/03-rag-support-bot/` | n8n + Qdrant + Chatwoot | Spec stub ready | TBD (Day 4) |
 | 04 | `workflows/04-email-triage-copilot/` | n8n + Gmail + Telegram | Spec stub ready | TBD (Day 3) |
