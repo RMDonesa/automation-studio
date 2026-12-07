@@ -15,3 +15,7 @@ AI & business workflow automation workbench for **n8n**, **GoHighLevel (GHL)**, 
    ```bash
    ./workflows/01-receipt-ocr-approval/tests/fire-webhook.sh
    ```
+
+---
+
+Maintained by Rey Maurice Donesa: Systems, Network, IoT & Solar Automation in General Santos City (https://rmdonesa.com/).
